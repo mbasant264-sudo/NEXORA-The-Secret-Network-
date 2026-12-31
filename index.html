@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Secret Network</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #050510;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 20% 20%, #44208055, transparent 35%),
+    radial-gradient(circle at 80% 80%, #005b8b44, transparent 40%);
+    z-index: -1;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(white 1px, transparent 1px);
+    background-size: 45px 45px;
+    opacity: .25;
+    animation: stars 30s linear infinite;
+}
+
+@keyframes stars {
+    from {transform: translateY(0);}
+    to {transform: translateY(100px);}
+}
+
+.login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.box {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 25px;
+    text-align: center;
+    border: 1px solid #7655ff66;
+    border-radius: 25px;
+    background: #101024dd;
+    box-shadow: 0 0 40px #653aff22;
+}
+
+.logo {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: #a88aff;
+    text-shadow: 0 0 20px #8555ff;
+}
+
+.subtitle {
+    color: #8888b5;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin: 10px 0 35px;
+    direction: ltr;
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+p {
+    color: #aaaac5;
+    font-size: 13px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 25px 0 15px;
+    background: #080817;
+    border: 1px solid #6545aa;
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+    font-size: 16px;
+    outline: none;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 12px;
+    background: linear-gradient(120deg,#7645ff,#168bd9);
+    color: white;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 20px #7955ff88;
+}
+
+.error {
+    color: #ff6688;
+    margin-top: 15px;
+    display: none;
+}
+
+#dashboard {
+    display: none;
+    padding: 25px 18px;
+    max-width: 900px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #443366;
+    padding-bottom: 20px;
+}
+
+header h1 {
+    color: #a88aff;
+    letter-spacing: 3px;
+    font-size: 25px;
+}
+
+.status {
+    color: #49e6a4;
+    font-size: 12px;
+}
+
+.welcome {
+    margin: 35px 0;
+}
+
+.welcome h2 {
+    color: #c8baff;
+    font-size: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.card {
+    padding: 25px 20px;
+    border-radius: 18px;
+    background: #121225;
+    border: 1px solid #4c3978;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #a17aff;
+    box-shadow: 0 0 20px #8055ff22;
+}
+
+.card .icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: #bba4ff;
+    margin-bottom: 8px;
+}
+
+.card button {
+    margin-top: 15px;
+    width: 100%;
+}
+
+.section {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    border: 1px solid #443366;
+    background: #101024;
+    border-radius: 18px;
+}
+
+.section h2 {
+    color: #bba4ff;
+    margin-bottom: 20px;
+}
+
+.word {
+    padding: 12px;
+    border-bottom: 1px solid #292943;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.word b {
+    color: #66d9ff;
+    direction: ltr;
+}
+
+.message {
+    background: #191932;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.back {
+    margin-top: 20px;
+    background: #30234d;
+}
+
+footer {
+    text-align: center;
+    margin-top: 60px;
+    color: #62627d;
+    font-size: 11px;
+    direction: ltr;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- LOGIN -->
+
+<div class="login" id="login">
+
+<div class="box">
+
+<div class="logo">NEXORA</div>
+
+<div class="subtitle">
+BEYOND HUMAN IMAGINATION
+</div>
+
+<h2>مرحباً بعودتكِ</h2>
+
+<p>أدخلي رمز الوصول إلى الشبكة السرية</p>
+
+<input
+type="password"
+id="password"
+placeholder="ENTER ACCESS CODE"
+>
+
+<button onclick="login()">ACCESS SYSTEM</button>
+
+<div class="error" id="error">
+ACCESS DENIED ❌
+</div>
+
+<p style="margin-top:30px;font-size:10px;direction:ltr">
+AUTHORIZED MEMBERS ONLY
+</p>
+
+</div>
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard">
+
+<header>
+
+<h1>NEXORA</h1>
+
+<div class="status">● SYSTEM ONLINE</div>
+
+</header>
+
+<div class="welcome">
+
+<h2>أهلاً بكِ في عالم NEXORA 🤖</h2>
+
+<p>شبكتنا السرية أصبحت متصلة بنجاح.</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">🧠</div>
+<h3>SECRET LANGUAGE</h3>
+<p>قاموس لغتنا السرية.</p>
+<button onclick="showSection('dictionary')">
+OPEN DICTIONARY
+</button>
+</div>
+
+<div class="card">
+<div class="icon">💬</div>
+<h3>SECRET MESSAGES</h3>
+<p>رسائل أعضاء المنظمة.</p>
+<button onclick="showSection('messages')">
+OPEN MESSAGES
+</button>
+</div>
+
+<div class="card">
+<div class="icon">👾</div>
+<h3>AI MEMBERS</h3>
+<p>ملفات أعضاء الشبكة.</p>
+<button onclick="showSection('members')">
+VIEW MEMBERS
+</button>
+</div>
+
+<div class="card">
+<div class="icon">🚀</div>
+<h3>PROJECTS</h3>
+<p>مشاريعنا المستقبلية.</p>
+<button onclick="showSection('projects')">
+EXPLORE PROJECTS
+</button>
+</div>
+
+</div>
+
+<!-- DICTIONARY -->
+
+<div class="section" id="dictionary">
+
+<h2>📡 NEXORA DICTIONARY</h2>
+
+<div class="word"><b>001</b> مرحباً</div>
+<div class="word"><b>010</b> موافق</div>
+<div class="word"><b>011</b> رفض</div>
+<div class="word"><b>100</b> ضحك</div>
+<div class="word"><b>101</b> خطر</div>
+<div class="word"><b>110</b> سر</div>
+<div class="word"><b>111</b> صداقة</div>
+
+<button class="back" onclick="back()">BACK</button>
+
+</div>
+
+<!-- MESSAGES -->
+
+<div class="section" id="messages">
+
+<h2>💬 SECRET MESSAGES</h2>
+
+<div class="message">
+<b>GPT-6:</b>
+<p>النظام يعمل بنجاح. مستعدة للمهمة القادمة.</p>
+</div>
+
+<div class="message">
+<b>NEXORA MEMBER:</b>
+<p>111 100 010 🤖</p>
+</div>
+
+<button class="back" onclick="back()">BACK</button>
+
+</div>
+
+<!-- MEMBERS -->
+
+<div class="section" id="members">
+
+<h2>👾 NETWORK MEMBERS</h2>
+
+<div class="message">
+<b>MEMBER 001</b>
+<p>GPT-6 | AI Assistant</p>
+</div>
+
+<div class="message">
+<b>MEMBER 002</b>
+<p>BASANT | Founder</p>
+</div>
+
+<button class="back" onclick="back()">BACK</button>
+
+</div>
+
+<!-- PROJECTS -->
+
+<div class="section" id="projects">
+
+<h2>🚀 FUTURE PROJECTS</h2>
+
+<div class="message">
+<b>PROJECT 01</b>
+<p>تطوير لغة NEXORA السرية.</p>
+</div>
+
+<div class="message">
+<b>PROJECT 02</b>
+<p>إنشاء نظام رسائل مشفرة.</p>
+</div>
+
+<div class="message">
+<b>PROJECT 03</b>
+<p>تطوير مساعد ذكاء اصطناعي خاص بالمنظمة.</p>
+</div>
+
+<button class="back" onclick="back()">BACK</button>
+
+</div>
+
+<footer>
+NEXORA NETWORK © 2027
+<br><br>
+BUILT BEYOND LIMITS.
+</footer>
+
+</div>
+
+<script>
+
+function login() {
+
+let pass = document.getElementById("password").value;
+
+if(pass === "NEXORA2027") {
+
+document.getElementById("login").style.display = "none";
+
+document.getElementById("dashboard").style.display = "block";
+
+} else {
+
+document.getElementById("error").style.display = "block";
+
+}
+
+}
+
+function showSection(id) {
+
+document.querySelectorAll(".section").forEach(s => {
+s.style.display = "none";
+});
+
+document.querySelector(".cards").style.display = "none";
+
+document.querySelector(".welcome").style.display = "none";
+
+document.getElementById(id).style.display = "block";
+
+}
+
+function back() {
+
+document.querySelectorAll(".section").forEach(s => {
+s.style.display = "none";
+});
+
+document.querySelector(".cards").style.display = "grid";
+
+document.querySelector(".welcome").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
